@@ -411,4 +411,6 @@ The five images below are genuine captures of the built application using fictio
 
 ---
 
+**License:** Proprietary — all rights reserved. No permission to use, copy, modify, distribute, or commercially exploit this project is granted without prior written permission. See [LICENSE](./LICENSE) for the full notice.
+
 *Prepared as an independent personal project case study. All results reflect repository documentation and checks performed as of 2026-12-28. No production, adoption, or business-impact claims are made.*

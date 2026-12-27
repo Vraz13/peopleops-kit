@@ -115,7 +115,7 @@ Restore validates the schema and records before replacing data. Unsupported or i
 
 ## License and reuse
 
-**Proprietary — all rights reserved.** No open-source license is granted. Do not assume permission to copy, modify, redistribute, or commercially use this project.
+**Proprietary — all rights reserved.** No open-source license is granted. Do not assume permission to copy, modify, redistribute, or commercially use this project. See [LICENSE](./LICENSE) for the full notice.
 
 ## Documentation
 
