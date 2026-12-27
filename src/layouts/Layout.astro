@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+interface Props { title: string; active: string }
+const { title, active } = Astro.props;
+const nav = [
+  ['dashboard', 'Dashboard', '/'],
+  ['employees', 'Employees', '/employees/'],
+  ['onboarding', 'Onboarding', '/onboarding/'],
+  ['documents', 'Documents', '/documents/'],
+  ['workspace', 'Sample workspace', '/workspace/'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A private, local People Operations toolkit." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} · PeopleOps Kit</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="PeopleOps Kit home">
+        <span class="brand-mark">P</span>
+        <span><strong>PeopleOps</strong><small>Kit</small></span>
+      </a>
+      <nav class="nav-list">
+        {nav.map(([key, label, href]) => (
+          <a class:list={['nav-item', { active: active === key }]} href={href} aria-current={active === key ? 'page' : undefined}>
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
+      <div class="sidebar-footer">
+        <div class="privacy-dot" aria-hidden="true"></div>
+        <div><strong>Local workspace</strong><small>Data stays in this browser</small></div>
+      </div>
+    </aside>
+    <main id="main" class="main">
+      <header class="topbar">
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-context">Private workspace <span aria-hidden="true">·</span> v0.1.0</div>
+        <a class="topbar-link" href="/workspace/">Data & privacy</a>
+      </header>
+      <div class="page-shell"><slot /></div>
+    </main>
+    <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+    <dialog id="confirmDialog" class="dialog">
+      <form method="dialog">
+        <h2 id="confirmTitle">Confirm action</h2>
+        <p id="confirmMessage"></p>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel">Cancel</button>
+          <button class="button danger" id="confirmAction" value="confirm">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

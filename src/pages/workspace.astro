@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+<Layout title="Sample workspace" active="workspace">
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Local workspace</p><h1>Data & privacy</h1></div></div>
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">About this workspace</p><h2>Fictional sample data</h2></div></div>
+        <div class="body-copy">
+          <p>This workspace contains fictional employee records for demonstration. Replace or archive them when you begin using the kit.</p>
+          <p>No account or sign-in is required. Data is stored in this browser’s LocalStorage and is not encrypted by the application.</p>
+          <p>Clearing browser site data will permanently delete this workspace. Keep a JSON backup in a secure location.</p>
+        </div>
+        <div class="data-actions">
+          <button class="button primary" type="button" id="backupButton">Download JSON backup</button>
+          <label class="button secondary" for="restoreInput">Restore from backup</label>
+          <input class="sr-only" id="restoreInput" type="file" accept=".json,application/json" />
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Data controls</p><h2>Reset workspace</h2></div></div>
+        <div class="body-copy"><p>Restore the original fictional sample records. This replaces every employee, onboarding task, and document in the current workspace.</p></div>
+        <button class="button danger" type="button" id="resetButton">Reset to sample data</button>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Workspace type</p><h2>Choose workspace</h2></div></div>
+        <div class="body-copy">
+          <p>My Workspace and Sample Workspace are stored separately. Switching workspace does not overwrite the other one.</p>
+        </div>
+        <div class="data-actions">
+          <button class="button primary" type="button" id="useMyWorkspace">Use My Workspace</button>
+          <button class="button secondary" type="button" id="useSampleWorkspace">Use Sample Workspace</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</Layout>

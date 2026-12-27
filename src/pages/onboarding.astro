@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+<Layout title="Onboarding" active="onboarding">
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">People setup</p><h1>Onboarding tracker</h1></div><button class="button primary" type="button" data-action="open-task">Add task</button></div>
+    <div class="filter-row"><label><span>Employee</span><select id="onboardingEmployee"><option value="all">All active employees</option></select></label></div>
+    <div id="onboardingGrid" class="onboarding-grid"></div>
+  </section>
+  <dialog id="taskDialog" class="dialog">
+    <form id="taskForm" novalidate>
+      <input type="hidden" id="taskId" />
+      <div class="dialog-heading"><div><p class="eyebrow">Onboarding task</p><h2 id="taskDialogTitle">Add task</h2></div><button class="icon-button" type="button" data-close-task aria-label="Close">×</button></div>
+      <div class="form-grid single">
+        <label>Employee<select id="taskEmployee" required></select></label>
+        <label>Task title<input id="taskTitle" required maxlength="100" /></label>
+        <label>Due date<input id="taskDue" type="date" required /></label>
+      </div>
+      <p id="taskFormError" class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-close-task>Cancel</button><button class="button primary" type="submit">Add task</button></div>
+    </form>
+  </dialog>
+</Layout>

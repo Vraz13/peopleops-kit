@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+<Layout title="Documents" active="documents">
+  <section class="page">
+    <div class="page-heading"><div><p class="eyebrow">Document readiness</p><h1>Document checklist</h1></div><button class="button primary" type="button" data-action="open-document">Add document</button></div>
+    <div class="filter-row">
+      <label><span>Status</span><select id="documentStatusFilter"><option value="all">All statuses</option><option value="missing">Missing</option><option value="received">Received</option><option value="verified">Verified</option><option value="expired">Expired</option></select></label>
+      <label><span>Employee</span><select id="documentEmployeeFilter"><option value="all">All employees</option></select></label>
+    </div>
+    <section class="panel"><div class="table-wrap"><table><thead><tr><th>Document</th><th>Employee</th><th>Status</th><th>Expiry</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="documentTable"></tbody></table></div></section>
+  </section>
+  <dialog id="documentDialog" class="dialog">
+    <form id="documentForm" novalidate>
+      <input type="hidden" id="documentId" />
+      <div class="dialog-heading"><div><p class="eyebrow">Document record</p><h2 id="documentDialogTitle">Add document</h2></div><button class="icon-button" type="button" data-close-document aria-label="Close">×</button></div>
+      <div class="form-grid single">
+        <label>Employee<select id="documentEmployee" required></select></label>
+        <label>Document name<input id="documentName" required maxlength="100" /></label>
+        <label>Status<select id="documentStatus"><option value="missing">Missing</option><option value="received">Received</option><option value="verified">Verified</option><option value="expired">Expired</option></select></label>
+        <label>Expiry date (optional)<input id="documentExpiry" type="date" /></label>
+      </div>
+      <p id="documentFormError" class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-close-document>Cancel</button><button class="button primary" type="submit">Add document</button></div>
+    </form>
+  </dialog>
+</Layout>

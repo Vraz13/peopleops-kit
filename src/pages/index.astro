@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+<Layout title="Dashboard" active="dashboard">
+  <section data-view="dashboard" class="page">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Today</p>
+        <h1>Attention overview</h1>
+      </div>
+      <a class="button primary" href="/employees/">Add employee</a>
+    </div>
+    <div class="stat-grid" id="dashboardStats"></div>
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Needs attention</p><h2>People to review</h2></div></div>
+        <div id="attentionList" class="attention-list"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Activity</p><h2>Upcoming dates</h2></div></div>
+        <div id="upcomingList" class="upcoming-list"></div>
+      </section>
+    </div>
+  </section>
+</Layout>
