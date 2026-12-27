@@ -4,13 +4,27 @@
 
 > See who needs attention today, and what is missing for each person.
 
-PeopleOps Kit v0.1.0 is a private, no-signup workspace for everyday People Operations. It brings employee master data, onboarding checklists, and document readiness into one browser-local toolkit.
+**Independent personal project · Role: Independent Project Owner & Builder**
+
+PeopleOps Kit v0.1.0 is a browser-local, no-signup workspace for everyday People Operations. It brings employee master data, onboarding checklists, and document readiness into one focused toolkit.
 
 Small teams and HR practitioners often manage these operational details across separate spreadsheets and checklists. PeopleOps Kit provides a focused view of people and follow-up work without becoming a full HRIS.
 
 **For:** HR practitioners, small business owners, and HR students or beginners.
 
-**Release status:** Pre-release. JSON export and the export-to-restore round-trip have been verified in Chrome for the Sample Workspace. This project has not been published or deployed.
+**Portfolio case study:** [Read the PeopleOps Kit case study](./PORTFOLIO_CASE_STUDY.md) — includes my role, product decisions, QA evidence, limitations, and AI-assisted development disclosure.
+
+## At a glance
+
+| Item | Detail |
+|---|---|
+| **Project** | Independent personal HR Tech project |
+| **Role** | Independent Project Owner & Builder |
+| **Status** | v0.1.0 pre-release candidate; not deployed |
+| **Stack** | Astro 7, TypeScript strict mode, vanilla HTML/CSS, LocalStorage |
+| **Verified** | 5 static routes; `npm run check` and `npm run build` pass; Chrome 159 Sample Workspace export/restore round-trip verified |
+| **License** | Proprietary — all rights reserved; see [LICENSE](./LICENSE) |
+| **AI assistance** | AI coding assistance was used under the project owner's direction. See the [portfolio case study](./PORTFOLIO_CASE_STUDY.md) for the division of responsibilities. |
 
 This is not a payroll system, applicant tracking system, or employee self-service portal.
 
@@ -32,23 +46,13 @@ These genuine screenshots show the built application with fictional Sample Works
 
 ![PeopleOps Kit dashboard with sample workspace metrics and upcoming dates](./public/screenshots/dashboard.png)
 
-### Employee management
+### More screens
 
-![Employee management table with fictional sample employees](./public/screenshots/employees.png)
-
-### Onboarding tracker
-
-![Onboarding checklist with fictional sample tasks, due dates, and progress](./public/screenshots/onboarding.png)
-
-### Document checklist
-
-![Document checklist with fictional sample statuses and expiry dates](./public/screenshots/documents.png)
-
-### Workspace selection
-
-![Data and privacy page showing separate workspace selection controls](./public/screenshots/workspace.png)
-
-See [SCREENSHOT_CAPTURE_PLAN.md](./SCREENSHOT_CAPTURE_PLAN.md) for safe capture guidance.
+| Employees | Onboarding |
+|---|---|
+| ![Employee management table with fictional sample employees](./public/screenshots/employees.png) | ![Onboarding checklist with fictional sample tasks, due dates, and progress](./public/screenshots/onboarding.png) |
+| **Documents** | **Workspace and data controls** |
+| ![Document checklist with fictional sample statuses and expiry dates](./public/screenshots/documents.png) | ![Data and privacy page showing workspace and data controls](./public/screenshots/workspace.png) |
 
 ## Requirements
 
@@ -57,22 +61,26 @@ See [SCREENSHOT_CAPTURE_PLAN.md](./SCREENSHOT_CAPTURE_PLAN.md) for safe capture 
 
 ## Install and run locally
 
-From the project directory in Windows PowerShell:
+From the project directory:
 
-```powershell
-npm.cmd install
-npm.cmd run dev
+```bash
+npm install
+npm run dev
 ```
 
 Open the local URL printed by Astro (normally `http://localhost:4321`).
 
+On Windows PowerShell, use `npm.cmd install` and `npm.cmd run dev` if the `npm` shim is unavailable.
+
 ## Check and production build
 
-```powershell
-npm.cmd run check
-npm.cmd run build
-npm.cmd run preview
+```bash
+npm run check
+npm run build
+npm run preview
 ```
+
+On Windows PowerShell, use `npm.cmd run check`, `npm.cmd run build`, and `npm.cmd run preview`.
 
 `npm run build` creates a static site in `dist/`. The current Astro configuration uses static output and does not require a server adapter. Cloudflare Pages can serve this output with `dist` as its build directory; no deployment has been performed.
 
@@ -98,7 +106,7 @@ On **Data & privacy**:
 
 Restore validates the schema and records before replacing data. Unsupported or invalid files are rejected. Import files are limited to 5 MB. Restore requires confirmation and replaces records in the selected workspace. Keep backups in a secure location: the JSON file is not encrypted.
 
-**Verification note:** A real Chrome 159 export and export-to-restore round-trip was completed on 2026-12-28 against the clean Sample Workspace. The downloaded file was valid JSON with `schemaVersion: 1` and the `employees`, `onboardingTasks`, and `documents` arrays (3 employees, 4 onboarding tasks, 4 documents). A temporary employee was then added through the Employees screen, the exact downloaded file was restored through **Restore from backup**, and the restored records matched the pre-export baseline; the employee table and dashboard also showed the restored state. The earlier Playwright environment did not capture any browser download event, including a basic control download; this verification used Chrome 159 directly. Cross-browser export and restore have not been manually verified. Before relying on backups, keep a copy of a recent backup and periodically confirm that it opens as valid JSON with `schemaVersion: 1` and the expected records.
+**Verification summary:** A real Chrome 159 export and export-to-restore round-trip was completed on 2026-12-28 against the clean Sample Workspace. The downloaded JSON contained `schemaVersion: 1` with 3 employees, 4 onboarding tasks, and 4 documents. After a temporary employee was added through the UI, restoring the exact downloaded file reproduced the pre-export records and dashboard state. See [QA_REPORT.md](./QA_REPORT.md) for detailed evidence and the Playwright/download tooling caveat. Before relying on backups, keep a copy of a recent backup and periodically confirm that it opens as valid JSON with `schemaVersion: 1` and the expected records.
 
 ## Technology
 
@@ -115,12 +123,15 @@ Restore validates the schema and records before replacing data. Unsupported or i
 
 ## License and reuse
 
-**Proprietary — all rights reserved.** No open-source license is granted. Do not assume permission to copy, modify, redistribute, or commercially use this project. See [LICENSE](./LICENSE) for the full notice.
+**Proprietary — all rights reserved.** No open-source license is granted. Do not assume permission to copy, modify, redistribute, or commercially use this project. The repository is available for portfolio review; no reuse, modification, or commercial permissions are granted. See [LICENSE](./LICENSE) for the full notice.
 
 ## Documentation
 
+- [Portfolio case study](./PORTFOLIO_CASE_STUDY.md)
 - [User guide](./USER_GUIDE.md)
 - [Privacy](./PRIVACY.md)
 - [QA report](./QA_REPORT.md)
-- [Screenshot capture plan](./SCREENSHOT_CAPTURE_PLAN.md)
 - [Changelog](./CHANGELOG.md)
+- [Screenshot capture plan](./SCREENSHOT_CAPTURE_PLAN.md)
+- [License](./LICENSE)
+- [AGENTS.md](./AGENTS.md) — development guidance for AI coding agents

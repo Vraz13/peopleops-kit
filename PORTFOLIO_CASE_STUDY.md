@@ -1,16 +1,21 @@
 # PeopleOps Kit v0.1.0 — Portfolio Case Study
 
-**Independent personal project · Role: Independent Project Owner & Builder · Pre-release candidate · Evidence date: 2026-12-28**
+> **Recruiter summary:**
+> - **Project:** Independent HR Operations portfolio project — a browser-local People Operations toolkit.
+> - **Role:** Independent Project Owner & Builder; AI coding assistance was used under my direction and is disclosed in Section 9.
+> - **Status:** v0.1.0 pre-release candidate; not deployed. Verified checks and limitations are documented in Sections 7–8.
+
+**Independent personal project · Role: Independent Project Owner & Builder · Evidence date: 2026-12-28**
 
 > A browser-local People Operations toolkit for seeing who needs attention today and what is missing for each person.
 
-**Project status:** v0.1.0 pre-release candidate, committed locally as `998d425` (`chore: release PeopleOps Kit v0.1.0 pre-release`). It has not been published, deployed, or used in production. No adoption, time-saving, ROI, or business-impact figures are claimed.
+**Project status:** Independent project, version-controlled with Git. Current status: v0.1.0 pre-release candidate; not deployed or used in production. No adoption, time-saving, ROI, or business-impact figures are claimed.
 
 ---
 
 ## 1. Project overview and executive summary
 
-PeopleOps Kit is a private, no-signup workspace for everyday HR operations. It brings employee master data, onboarding checklists, and document readiness into one browser-local application aimed at HR practitioners, small business owners, and HR students or beginners.
+PeopleOps Kit is a browser-local, no-signup workspace for everyday HR operations. It brings employee master data, onboarding checklists, and document readiness into one focused application aimed at HR practitioners, small business owners, and HR students or beginners.
 
 The application focuses on a practical operational question: **who needs attention today, and what is missing for each person?** A dashboard summarizes active people, open onboarding tasks, missing documents, and expired documents. Supporting screens let a user maintain employee records, track onboarding tasks and due dates, and manage document checklist status and expiry dates.
 
@@ -25,7 +30,7 @@ The project is deliberately not a full HRIS, payroll system, applicant tracking 
 | Production route smoke test | All 5 routes returned HTTP 200 from the local preview server |
 | Export/restore round-trip | PASS in Chrome 159 against the clean Sample Workspace |
 | Privacy model | Browser-local only; no account, backend, database, synchronization, analytics, or tracking |
-| Release status | v0.1.0 pre-release candidate; not published or deployed |
+| Release status | v0.1.0 pre-release candidate; not deployed |
 
 See [README.md](./README.md), [QA_REPORT.md](./QA_REPORT.md), and [CHANGELOG.md](./CHANGELOG.md) for the repository's full project documentation.
 
@@ -334,7 +339,7 @@ This is an independent personal project and not an official product of any emplo
 
 ### Current limitations (verified or explicitly documented)
 
-- **Release stage:** v0.1.0 pre-release candidate; not published or deployed; no production usage or adoption data.
+- **Release stage:** v0.1.0 pre-release candidate; not deployed; no production usage or adoption data.
 - **Storage:** LocalStorage is browser-local, unsynchronized, and not encrypted by the app; clearing site data can delete records.
 - **Backups:** JSON backup files are unencrypted and have no cryptographic integrity guarantees.
 - **Scope:** Not a payroll, applicant tracking, employee self-service, or legal-compliance product.
@@ -360,7 +365,7 @@ The following are potential next steps, not existing features or commitments:
 ### Portfolio presentation
 
 - **Lead with the problem:** "HR operations teams often track employee data, onboarding steps, and document readiness across separate spreadsheets and checklists. I built a focused browser-local toolkit to make today's follow-ups visible."
-- **Show the product, not just the code:** Use the five genuine screenshots embedded below: dashboard, employees, onboarding, documents, and workspace selection.
+- **Show the product, not just the code:** Use the five genuine screenshots embedded below: dashboard, employees, onboarding, documents, and workspace and data controls.
 - **Show the engineering judgment:** Highlight schema validation, backup/restore verification, explicit privacy boundaries, and honest treatment of unresolved dependency findings.
 - **Use evidence, not invented metrics:** Present the verified evidence table from Sections 7 and 8. Do not claim adoption, hours saved, ROI, or production reliability.
 - **Make the limits part of the story:** Explain that the tool is deliberately static and browser-local, and describe what would be required for multi-user or production use.
@@ -388,7 +393,7 @@ The five images below are genuine captures of the built application using fictio
 
 #### Workspace and data controls
 
-![Data and privacy page showing workspace selection and backup controls](./public/screenshots/workspace.png)
+![Data and privacy page showing workspace and data controls](./public/screenshots/workspace.png)
 
 ### Suggested 5-minute demo walkthrough
 
